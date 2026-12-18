@@ -1,5 +1,6 @@
 import Image from "next/image";
-import Link from "next/link";
+import { Projects } from "@/components/Projects";
+import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import { GitHubHeatmap } from "@/components/GitHubHeatmap";
 import { SectionLabel } from "@/components/SectionLabel";
@@ -36,7 +37,7 @@ export default function HomePage() {
     <div style={{ maxWidth: "700px", margin: "0 auto" }}>
 
       {/* ── HERO ── */}
-      <section className="px-8 pt-20 pb-0">
+      <section id="home" className="px-8 pt-20 pb-0">
         {/* Status pill */}
         <div
           className="inline-flex items-center gap-2 mb-5 px-3 py-1.5 rounded text-[11px] tracking-[0.1em] uppercase border"
@@ -118,7 +119,7 @@ export default function HomePage() {
       <div className="mx-8 mt-12" style={{ borderTop: "1px solid var(--border2)" }} />
 
       {/* ── EXPERIENCE ── */}
-      <section className="px-8 py-14">
+      <section id="experience" className="px-8 py-14">
         <div
           className="flex items-center justify-between mb-8 pb-3.5"
           style={{ borderBottom: "1px solid var(--border2)" }}
@@ -198,8 +199,12 @@ export default function HomePage() {
 
       <div className="mx-8" style={{ borderTop: "1px solid var(--border2)" }} />
 
+      <Projects />
+
+      <div className="mx-8" style={{ borderTop: "1px solid var(--border2)" }} />
+
       {/* ── HONORS, AWARDS & FELLOWSHIPS ── */}
-      <section className="px-8 py-14">
+      <section id="honors" className="px-8 py-14">
         <div
           className="flex items-center justify-between mb-8 pb-3.5"
           style={{ borderBottom: "1px solid var(--border2)" }}
@@ -248,7 +253,7 @@ export default function HomePage() {
       <div className="mx-8" style={{ borderTop: "1px solid var(--border2)" }} />
 
       {/* ── GITHUB ── */}
-      <section className="px-8 py-14">
+      <section id="github" className="px-8 py-14">
         <div
           className="flex items-center justify-between mb-8 pb-3.5"
           style={{ borderBottom: "1px solid var(--border2)" }}
@@ -284,6 +289,10 @@ export default function HomePage() {
           </a>
         </div>
       </section>
+
+      <div className="mx-8" style={{ borderTop: "1px solid var(--border2)" }} />
+
+      <Contact />
 
       <Footer />
     </div>

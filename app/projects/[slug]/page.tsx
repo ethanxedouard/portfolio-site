@@ -88,7 +88,7 @@ export default async function ProjectDetailPage({
 
         {/* Back */}
         <Link
-          href="/projects"
+          href="/#projects"
           className="inline-flex items-center gap-1.5 mb-8 text-[11.5px] tracking-[0.03em] transition-colors duration-150"
           style={{
             fontFamily: "'JetBrains Mono', monospace",

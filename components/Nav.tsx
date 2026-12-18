@@ -1,14 +1,10 @@
 "use client";
 
-import Link from "next/link";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useTheme } from "./ThemeProvider";
 
-const LINKS = [
-  { href: "/", label: "home" },
-  { href: "/projects", label: "projects" },
-  { href: "/contact", label: "contact" },
-];
+const sections = ["experience", "projects", "honors", "github", "contact"];
 
 function MoonIcon() {
   return (
@@ -37,6 +33,31 @@ function SunIcon() {
 export function Nav() {
   const pathname = usePathname();
   const { theme, toggle } = useTheme();
+  const [current, setCurrent] = useState("");
+
+  useEffect(() => {
+    if (pathname !== "/") return;
+    const targets = document.querySelectorAll("main section[id]");
+    const update = () => {
+      let visible = "home";
+      targets.forEach((section) => {
+        if (section.getBoundingClientRect().top <= 120) visible = section.id;
+      });
+      const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      // On tall screens both final anchors can share the same scroll position.
+      const lastSection = window.location.hash === "#github" ? "github" : "contact";
+      setCurrent(atBottom ? lastSection : visible);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    window.addEventListener("hashchange", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      window.removeEventListener("hashchange", update);
+    };
+  }, [pathname]);
 
   return (
     <header
@@ -47,55 +68,55 @@ export function Nav() {
       }}
     >
       <nav
-        className="flex items-center justify-between mx-auto px-8"
-        style={{ maxWidth: "700px", height: "56px" }}
+        className="flex flex-wrap items-center justify-between mx-auto px-3 sm:px-8"
+        style={{ maxWidth: "700px" }}
       >
         {/* Logo */}
-        <Link
-          href="/"
-          className="text-[17px] font-semibold tracking-tight"
+        <a
+          href="/#home" aria-label="Home"
+          className="flex items-center h-14 text-[17px] font-semibold tracking-tight"
           style={{ color: "var(--ink)", letterSpacing: "-0.03em" }}
         >
           {process.env.NEXT_PUBLIC_PERSON_SHORT ?? "ethan"}
           <span style={{ color: "var(--accent)" }}>.</span>
-        </Link>
+        </a>
 
         {/* Links + theme toggle */}
-        <div className="flex items-center gap-0.5">
-          {LINKS.map(({ href, label }) => {
-            const active =
-              href === "/" ? pathname === "/" : pathname.startsWith(href);
+        <div className="order-last flex w-full justify-between pb-2 sm:order-none sm:ml-auto sm:w-auto sm:pb-0">
+          {sections.map((label) => {
+            const active = pathname === "/" ? current === label : pathname.startsWith("/" + label);
             return (
-              <Link
-                key={href}
-                href={href}
-                className="font-mono text-[12px] px-2.5 py-1.5 rounded-md transition-colors duration-150"
+              <a
+                key={label}
+                href={`/#${label}`}
+                aria-current={active ? "location" : undefined}
+                className="font-mono text-[10px] min-[360px]:text-[11px] sm:text-[12px] sm:px-2.5 py-1.5 rounded-md transition-colors duration-150"
                 style={{
                   fontFamily: "'JetBrains Mono', monospace",
                   letterSpacing: "0.04em",
-                  color: active ? "var(--accent)" : "var(--ink3)",
+                  color: active ? "var(--accent)" : "var(--ink2)",
                   fontWeight: active ? 500 : 400,
                   background: "transparent",
                 }}
               >
                 {label}
-              </Link>
+              </a>
             );
           })}
-
-          <button
-            onClick={toggle}
-            aria-label="Toggle theme"
-            className="ml-2 w-8 h-8 rounded-lg border flex items-center justify-center transition-colors duration-150"
-            style={{
-              borderColor: "var(--border)",
-              color: "var(--ink3)",
-              background: "transparent",
-            }}
-          >
-            {theme === "dark" ? <SunIcon /> : <MoonIcon />}
-          </button>
         </div>
+
+        <button
+          onClick={toggle}
+          aria-label="Toggle theme"
+          className="ml-2 w-8 h-8 rounded-lg border flex items-center justify-center transition-colors duration-150"
+          style={{
+            borderColor: "var(--border)",
+            color: "var(--ink3)",
+            background: "transparent",
+          }}
+        >
+          {theme === "dark" ? <SunIcon /> : <MoonIcon />}
+        </button>
       </nav>
     </header>
   );

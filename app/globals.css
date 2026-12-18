@@ -48,8 +48,20 @@
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+main section[id] {
+  scroll-margin-top: 96px;
+}
+
+@media (min-width: 640px) {
+  main section[id] {
+    scroll-margin-top: 57px;
+  }
 }
 
 body {
@@ -155,4 +167,24 @@ html.theme-switching * {
 ::-webkit-scrollbar-thumb {
   background: var(--border);
   border-radius: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .desk-cursor {
+    animation: desk-blink 1.2s step-end infinite;
+  }
+
+  .desk-steam {
+    animation: desk-rise 2s linear infinite;
+  }
+}
+
+@keyframes desk-blink {
+  50% { opacity: 0; }
+}
+
+@keyframes desk-rise {
+  from { transform: translateY(1px); opacity: 0; }
+  50% { opacity: 1; }
+  to { transform: translateY(-4px); opacity: 0; }
 }
