@@ -5,7 +5,7 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import { PERSON } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: `${PERSON.nameShort}. — ${PERSON.role}`,
+  title: `Ethan Edouard`,
   description: `${PERSON.role} based in ${PERSON.location}. ${PERSON.bio[0]}`,
   openGraph: {
     title: `${PERSON.nameShort}. — ${PERSON.role}`,
