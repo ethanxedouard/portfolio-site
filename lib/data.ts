@@ -104,6 +104,14 @@ export const AWARDS: Award[] = [
     type: "Professional Development",
   },
   {
+    title: "UC-HBCU Initiative Scholar",
+    org: "University of California Office of the President",
+    description:
+      "Selected to participate in the University of California's HBCU Initiative, a competitive program that strengthens research collaboration between UC campuses and Historically Black Colleges and Universities. Conducted undergraduate research at UC San Diego, gaining hands-on experience in distributed systems and sustainable computing.",
+    year: "2026",
+    type: "Honor",
+  },
+  {
     title: "Matthew Henson Fellow, Kastner Research Group",
     org: "University of California, San Diego",
     description:
@@ -126,6 +134,14 @@ export const AWARDS: Award[] = [
       "Placed 3rd overall and won Best Use of ElevenLabs at BisonHacks 2026 for an ASL detection system built with MediaPipe and Random Forest classification.",
     year: "2026",
     type: "Hackathon",
+  },
+  {
+    title: "NextGen Summit Pitch Competition — Top 10 Finalist",
+    org: "NextGen Summit",
+    description:
+      "Selected as one of 10 finalists in the NextGen Summit Pitch Competition for The Lookbook, a digital wardrobe management platform. Advanced through a competitive selection process evaluating innovation, growth potential, founder execution, and impact, competing for a share of $10,000 in prize funding.",
+    year: "2026",
+    type: "Honor",
   },
 ];
 
