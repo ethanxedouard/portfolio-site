@@ -1,12 +1,13 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 
 type Theme = "light" | "dark";
 
 const ThemeContext = createContext<{
   theme: Theme;
-  toggle: () => void;
+  toggle: React.MouseEventHandler<HTMLButtonElement>;
 }>({ theme: "light", toggle: () => {} });
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
@@ -20,11 +21,29 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     document.documentElement.classList.toggle("dark", initial === "dark");
   }, []);
 
-  const toggle = () => {
+  const toggle: React.MouseEventHandler<HTMLButtonElement> = (event) => {
     const next: Theme = theme === "light" ? "dark" : "light";
-    setTheme(next);
+    const root = document.documentElement;
+    const applyTheme = () => {
+      root.classList.toggle("dark", next === "dark");
+      flushSync(() => setTheme(next));
+    };
     localStorage.setItem("theme", next);
-    document.documentElement.classList.toggle("dark", next === "dark");
+
+    if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      applyTheme();
+      return;
+    }
+
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    root.style.setProperty("--theme-origin", `${x}px ${y}px`);
+    root.style.setProperty("--theme-radius", `${radius}px`);
+    root.classList.add("theme-switching");
+    const transition = document.startViewTransition(applyTheme);
+    transition.finished.finally(() => root.classList.remove("theme-switching"));
   };
 
   return (
