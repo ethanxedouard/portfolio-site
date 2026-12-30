@@ -20,6 +20,8 @@ export async function GET(req: Request) {
                 weeks {
                   contributionDays {
                     contributionCount
+                    date
+                    weekday
                   }
                 }
               }

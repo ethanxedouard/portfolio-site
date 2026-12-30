@@ -4,10 +4,8 @@ export const PERSON = {
   role: "CS @ Howard University",
   company: "Howard University",
   location: "Washington, D.C.",
-  status: "Open to new roles",
   bio: [
-    "CS student at Howard University building software that solves real problems. Interested in full-stack development, distributed systems, and creating products people actually use.",
-    "Founder of It Starts With Us, Matthew Henson Research Fellow, and developer of The Lookbook, a wardrobe management app used by 300+ users.",
+    "I study computer science at Howard University and research distributed systems. I co-founded The Lookbook and founded It Starts With Us.",
   ],
   links: {
     github:   "https://github.com/ethanxedouard",
@@ -33,9 +31,9 @@ export const EXPERIENCE: Experience[] = [
     company: "Kastner Research Group — UC San Diego",
     period: "June 2026 – Present",
     description:
-      "Selected Matthew Henson Fellow building distributed systems; developed Docker/Kubernetes infrastructure for edge computing by transforming discarded smartphones into scalable compute clusters.",
+      "As a Matthew Henson Fellow, I turned discarded smartphones into compute clusters using Docker and Kubernetes.",
     image: "/logos/ucsd-crest.png",  
-    logoBg: "#182B49",
+    logoBg: "#383632",
     logo: "UC",
   },
   {
@@ -43,9 +41,9 @@ export const EXPERIENCE: Experience[] = [
     company: "The Lookbook",
     period: "July 2025 – Present",
     description:
-      "Co-founded and co-developed a mobile fashion organization app with 300+ active users; developed React Native features and UI, contributed to application architecture, and integrated Supabase for user authentication and cloud data management.",
+      "I helped build a React Native wardrobe app with Supabase authentication for 300+ active users.",
     image: "/logos/lookbook_logo.png",  
-    logoBg: "#182B49",
+    logoBg: "#383632",
     logo: "Lookbook",
   },
   {
@@ -53,9 +51,9 @@ export const EXPERIENCE: Experience[] = [
     company: "It Starts With Us",
     period: "August 2025 – Present",
     description:
-      "Founded a nonprofit focused on student development and community engagement; built partnerships with local organizations and developed technology initiatives to expand educational and volunteer opportunities.",
+      "I built a portal that connects students with local nonprofits and tracks volunteer hours.",
     image: "/logos/iswu_logo.png",  
-    logoBg: "#182B49",
+    logoBg: "#383632",
     logo: "ISWU",
   },
   {
@@ -63,9 +61,9 @@ export const EXPERIENCE: Experience[] = [
     company: "Howard University",
     period: "July 2026 – Present",
     description:
-      "Serve as a Resident Assistant for Howard University Towers Plaza East, supporting a residential community of 102 students through programming, conflict resolution, and day-to-day student support.",
+      "I organize events and help 102 residents at Towers Plaza East resolve conflicts.",
     image: "/logos/howard-crest.png",  
-    logoBg: "#182B49",
+    logoBg: "#383632",
     logo: "UC",
   },
 ];
@@ -83,7 +81,7 @@ export const AWARDS: Award[] = [
     title: "PlayStation Career Pathways Scholarship",
     org: "Sony Interactive Entertainment (PlayStation)",
     description:
-      "Participated in PlayStation's Career Pathways program focused on software engineering and technical development within large-scale entertainment and gaming systems, gaining exposure to industry engineering practices and infrastructure workflows.",
+      "I explored software engineering and infrastructure for large-scale gaming systems.",
     year: "2026 – Present",
     type: "Scholarship",
   },
@@ -91,7 +89,7 @@ export const AWARDS: Award[] = [
     title: "Google Career Launchpad Program",
     org: "Google",
     description:
-      "Completed Google Cloud’s Career Launchpad program, gaining hands-on experience in generative AI, cloud computing, and emerging AI technologies through practical labs and industry-developed coursework. Developed technical skills in AI and cloud infrastructure while earning Google credentials and preparing for an AI-driven technology workforce.",
+      "I earned Google credentials through hands-on labs in generative AI and cloud computing.",
     year: "2026 – Present",
     type: "Professional Development",
   },
@@ -99,7 +97,7 @@ export const AWARDS: Award[] = [
     title: "HU Boeing Academy",
     org: "Boeing / Howard University",
     description:
-      "Completed Google Cloud’s Career Launchpad program, gaining hands-on experience in generative AI, cloud computing, and emerging AI technologies through practical labs and industry-developed coursework. Developed technical skills in AI and cloud infrastructure while earning Google credentials and preparing for an AI-driven technology workforce.",
+      "I joined Boeing’s professional development program at Howard University.",
     year: "2026 – Present",
     type: "Professional Development",
   },
@@ -107,7 +105,7 @@ export const AWARDS: Award[] = [
     title: "UC-HBCU Initiative Scholar",
     org: "University of California Office of the President",
     description:
-      "Selected to participate in the University of California's HBCU Initiative, a competitive program that strengthens research collaboration between UC campuses and Historically Black Colleges and Universities. Conducted undergraduate research at UC San Diego, gaining hands-on experience in distributed systems and sustainable computing.",
+      "I researched distributed systems and sustainable computing at UC San Diego.",
     year: "2026",
     type: "Honor",
   },
@@ -115,7 +113,7 @@ export const AWARDS: Award[] = [
     title: "Matthew Henson Fellow, Kastner Research Group",
     org: "University of California, San Diego",
     description:
-      "Selected for a competitive undergraduate research fellowship focused on distributed and sustainable computing systems. Developed Docker- and Kubernetes-based infrastructure for edge computing, transforming discarded smartphones into scalable compute clusters as part of the Junkyard Computing (RAIS) initiative. Awarded $12,000 in research funding.",
+      "I received $12,000 to research how discarded smartphones can power compute clusters.",
     year: "2026 – Present",
     type: "Fellowship",
   },
@@ -123,7 +121,7 @@ export const AWARDS: Award[] = [
     title: "Brother 2 Brother Undergraduate Scholarship",
     org: "Alpha Phi Alpha Fraternity, Inc. — Beta Chapter",
     description:
-      "Recipient of the Beta Chapter's Brother 2 Brother Undergraduate Scholarship, awarded to undergraduate members demonstrating academic achievement and campus/community leadership.",
+      "I earned this scholarship for academic achievement and leadership on campus and in the community.",
     year: "2026",
     type: "Scholarship",
   },
@@ -131,7 +129,7 @@ export const AWARDS: Award[] = [
     title: "BisonHacks 2026 — 3rd Place, Best Use of ElevenLabs",
     org: "Howard University School of Business",
     description:
-      "Placed 3rd overall and won Best Use of ElevenLabs at BisonHacks 2026 for an ASL detection system built with MediaPipe and Random Forest classification.",
+      "I built a real-time ASL recognition system using MediaPipe and a random forest classifier.",
     year: "2026",
     type: "Hackathon",
   },
@@ -139,7 +137,7 @@ export const AWARDS: Award[] = [
     title: "NextGen Summit Pitch Competition — Top 10 Finalist",
     org: "NextGen Summit",
     description:
-      "Selected as one of 10 finalists in the NextGen Summit Pitch Competition for The Lookbook, a digital wardrobe management platform. Advanced through a competitive selection process evaluating innovation, growth potential, founder execution, and impact, competing for a share of $10,000 in prize funding.",
+      "My pitch for The Lookbook, a digital wardrobe app, earned a spot in the top 10.",
     year: "2026",
     type: "Honor",
   },
@@ -166,18 +164,18 @@ export type Project = {
 export const PROJECTS: Project[] = [
   {
     slug: "lookbook",
-    title: "The Lookbook",
+    title: "Lookbook - Virtual Closet",
     tagline: "A digital wardrobe platform that helps users organize clothing, build outfits, and manage personal style across devices.",
     description: "Mobile wardrobe management app available on the App Store. Built a local-first SQLite architecture supporting offline access, fast search, and organization of 1,000+ clothing items per user.",
     date: "Jul 2025 - Present",
-    coverImage: "/projects/lookbook.png",  // place screenshot at public/projects/meridian.png
+    coverImage: "/projects/lookbook-homepage.png",
     tags: ["react-native", "next.js", "typescript", "sqlite", "firebase", "tailwind"],
     github: null,
     live: "https://www.trythelookbook.com/",
     metrics: [
-      ["300+", "users"],
+      ["1400+", "users"],
       ["5.0★", "App Store rating"],
-      ["1,000+", "items per wardrobe"],
+      ["Unlimited", "items per wardrobe"],
       ["Offline", "first architecture"],
     ],
     overview:
@@ -192,6 +190,30 @@ export const PROJECTS: Project[] = [
       "The application is centered around a local-first SQLite database that serves as the primary source of truth. Storing wardrobe data directly on-device allows users to instantly browse, search, and organize their collections without network dependency.\n\nA separate Next.js marketing website supports product discovery, onboarding, and distribution. The architecture prioritizes responsiveness and reliability by keeping core functionality local to the device rather than depending on remote infrastructure.",
     learned:
       "Building The Lookbook taught me that mobile performance is often determined by architecture decisions made long before users interact with the interface. Choosing a local-first approach created a noticeably faster experience and reinforced the importance of designing around user behavior rather than implementation convenience.",
+  },
+  {
+    slug: "volunteer-portal",
+    title: "It Starts With Us - Volunteer Portal",
+    tagline: "Volunteers find events and log service hours. Nonprofits post opportunities, manage sign-ups, and approve hours.",
+    description: "Built the volunteer portal for It Starts With Us and designed its Supabase schema for sign-ups, service hours, and role-based permissions.",
+    date: "Aug 2025 - Present",
+    coverImage: "/projects/volunteer-portal.png",
+    tags: ["next.js", "tailwind", "supabase"],
+    github: null,
+    live: "https://www.itstartswithusnow.org/",
+    metrics: [],
+    overview:
+      "I built the portal for It Starts With Us to connect volunteers with local nonprofits. A volunteer can browse opportunities, sign up, and check which events are coming up. After the event, they can log their hours for the nonprofit to review.",
+    highlights: [
+      ["Opportunity listings", "volunteers browse openings and sign up for events"],
+      ["Personal schedule", "volunteers see their upcoming commitments"],
+      ["Volunteer management", "nonprofits publish opportunities and manage participants"],
+      ["Service records", "volunteers log hours and nonprofits review and approve them"],
+    ],
+    architecture:
+      "I built the interface with Next.js and Tailwind CSS. Volunteers need to see their own schedule and hours, while organizers need to see who signed up for each opportunity.\n\nI designed the Supabase schema around those two views. Sign-ups connect volunteers to opportunities, and hour records track the time they contribute. Role-based permissions separate the ability to log hours from the authority to approve them.",
+    learned:
+      "Signing up for an event and completing service are separate milestones. Keeping them distinct lets volunteers plan upcoming events without counting those commitments as approved service hours.",
   },
   {
     slug: "asl-detection",

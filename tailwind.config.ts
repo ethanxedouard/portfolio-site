@@ -14,8 +14,8 @@ const config: Config = {
         mono: ["var(--font-jetbrains)", "monospace"],
       },
       colors: {
-        accent:  "#E51937",
-        navy:    "#003A63",
+        accent:  "var(--accent)",
+        secondary: "var(--secondary)",
         granite: "#5F6062",
       },
       maxWidth: {

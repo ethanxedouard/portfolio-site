@@ -38,27 +38,6 @@ export default function HomePage() {
 
       {/* ── HERO ── */}
       <section id="home" className="px-8 pt-20 pb-0">
-        {/* Status pill */}
-        <div
-          className="inline-flex items-center gap-2 mb-5 px-3 py-1.5 rounded text-[11px] tracking-[0.1em] uppercase border"
-          style={{
-            fontFamily: "'JetBrains Mono', monospace",
-            color: "var(--ink3)",
-            borderColor: "var(--border)",
-            background: "var(--card)",
-          }}
-        >
-          <span
-            className="w-1.5 h-1.5 rounded-full flex-shrink-0"
-            style={{
-              background: "var(--green)",
-              boxShadow: "0 0 0 0 rgba(22,163,74,0.4)",
-              animation: "ripple 2.2s ease-in-out infinite",
-            }}
-          />
-          {PERSON.status}
-        </div>
-
         <h1
           className="font-semibold mb-5 leading-[1.1]"
           style={{
@@ -184,7 +163,7 @@ export default function HomePage() {
                 </div>
                 <div
                   className="text-[13px] mb-1.5 tracking-[0.02em]"
-                  style={{ fontFamily: "'JetBrains Mono', monospace", color: "var(--navy)" }}
+                  style={{ fontFamily: "'JetBrains Mono', monospace", color: "var(--secondary)" }}
                 >
                   {exp.company}
                 </div>
@@ -228,7 +207,7 @@ export default function HomePage() {
                 </p>
                 <p
                   className="text-[12.5px] mb-1 tracking-[0.02em]"
-                  style={{ fontFamily: "'JetBrains Mono', monospace", color: "var(--navy)" }}
+                  style={{ fontFamily: "'JetBrains Mono', monospace", color: "var(--secondary)" }}
                 >
                   {award.org}
                 </p>

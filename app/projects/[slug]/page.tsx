@@ -211,45 +211,47 @@ export default async function ProjectDetailPage({
         </div>
 
         {/* Metrics */}
-        <div className="mb-8">
-          <SectionLabel>metrics</SectionLabel>
-          <div
-            className="grid gap-4 mt-4"
-            style={{ gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))" }}
-          >
-            {project.metrics.map(([val, label]) => (
-              <div
-                key={label}
-                className="rounded-[8px] p-4 border"
-                style={{
-                  background: "var(--card)",
-                  borderColor: "var(--border)",
-                  boxShadow: "var(--shadow)",
-                }}
-              >
+        {project.metrics.length > 0 && (
+          <div className="mb-8">
+            <SectionLabel>metrics</SectionLabel>
+            <div
+              className="grid gap-4 mt-4"
+              style={{ gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))" }}
+            >
+              {project.metrics.map(([val, label]) => (
                 <div
-                  className="font-bold leading-[1.1] mb-1"
+                  key={label}
+                  className="rounded-[8px] p-4 border"
                   style={{
-                    fontSize: "1.5rem",
-                    letterSpacing: "-0.03em",
-                    color: "var(--accent)",
+                    background: "var(--card)",
+                    borderColor: "var(--border)",
+                    boxShadow: "var(--shadow)",
                   }}
                 >
-                  {val}
+                  <div
+                    className="font-bold leading-[1.1] mb-1"
+                    style={{
+                      fontSize: "1.5rem",
+                      letterSpacing: "-0.03em",
+                      color: "var(--accent)",
+                    }}
+                  >
+                    {val}
+                  </div>
+                  <div
+                    className="text-[10.5px] tracking-[0.04em] uppercase"
+                    style={{
+                      fontFamily: "'JetBrains Mono', monospace",
+                      color: "var(--ink3)",
+                    }}
+                  >
+                    {label}
+                  </div>
                 </div>
-                <div
-                  className="text-[10.5px] tracking-[0.04em] uppercase"
-                  style={{
-                    fontFamily: "'JetBrains Mono', monospace",
-                    color: "var(--ink3)",
-                  }}
-                >
-                  {label}
-                </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
+        )}
 
         {/* Divider */}
         <div className="mb-8" style={{ borderTop: "1px solid var(--border2)" }} />
