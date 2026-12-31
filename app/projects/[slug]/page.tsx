@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { Footer } from "@/components/Footer";
 import { SectionLabel } from "@/components/SectionLabel";
 import { PROJECTS, getProject } from "@/lib/data";
@@ -187,6 +188,18 @@ export default async function ProjectDetailPage({
             )}
           </div>
         </div>
+
+        {project.coverImage && (
+          <Image
+            src={project.coverImage}
+            alt={`Screenshot of ${project.title}`}
+            width={1440}
+            height={810}
+            sizes="(max-width: 700px) calc(100vw - 4rem), 636px"
+            className="mb-8 h-auto w-full rounded-xl border border-[var(--border)]"
+            priority
+          />
+        )}
 
         {/* Tech stack */}
         <div className="mb-6">
