@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { Footer } from "@/components/Footer";
-import { SectionLabel } from "@/components/SectionLabel";
+
 import { PROJECTS, getProject } from "@/lib/data";
 
 export function generateStaticParams() {
@@ -81,257 +81,114 @@ export default async function ProjectDetailPage({
   const project = getProject(slug);
   if (!project) notFound();
 
-  const architectureParagraphs = project.architecture.split("\n\n");
+  const next = PROJECTS[(PROJECTS.indexOf(project) + 1) % PROJECTS.length];
 
   return (
-    <div style={{ maxWidth: "700px", margin: "0 auto" }}>
-      <div className="px-8 pt-10 pb-16">
-
-        {/* Back */}
-        <Link
-          href="/#projects"
-          className="inline-flex items-center gap-1.5 mb-8 text-[11.5px] tracking-[0.03em] transition-colors duration-150"
-          style={{
-            fontFamily: "'JetBrains Mono', monospace",
-            color: "var(--ink3)",
-            textDecoration: "none",
-          }}
-        >
-          <BackIcon />
-          back to projects
-        </Link>
-
-        {/* Title */}
-        <h1
-          className="font-semibold mb-2 leading-[1.1]"
-          style={{
-            fontSize: "clamp(1.6rem, 3.5vw, 2rem)",
-            letterSpacing: "-0.025em",
-            color: "var(--ink)",
-          }}
-        >
-          {project.title}
-        </h1>
-
-        <p
-          className="text-[15px] leading-[1.7] mb-7"
-          style={{ color: "var(--ink2)", maxWidth: "560px" }}
-        >
-          {project.tagline}
-        </p>
-
-        {/* Meta row */}
-        <div
-          className="flex items-center flex-wrap gap-4 mb-7 pb-6"
-          style={{ borderBottom: "1px solid var(--border2)" }}
-        >
-          <span
-            className="flex items-center gap-1.5 text-[11px] tracking-[0.02em]"
-            style={{ fontFamily: "'JetBrains Mono', monospace", color: "var(--ink3)" }}
-          >
-            <CalendarIcon /> {project.date}
-          </span>
-
-          {project.result && (
-            <span
-              className="flex items-center gap-1.5 text-[11px] tracking-[0.02em] px-2.5 py-1 rounded-full border"
-                style={{
-                  fontFamily: "'JetBrains Mono', monospace",
-                  color: "#B8860B",
-                  borderColor: "#B8860B",
-                  background: "rgba(184,134,11,0.08)",
-                }}
-            >
-              <StarIcon /> {project.result}
-            </span>
-          )}
-          {/* Buttons */}
-          <div className="flex gap-2 ml-auto">
-            {project.github && (
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-[11.5px] px-3.5 py-1.5 rounded border transition-all duration-150"
-                style={{
-                  fontFamily: "'JetBrains Mono', monospace",
-                  color: "var(--ink)",
-                  borderColor: "var(--border)",
-                  background: "var(--card)",
-                  boxShadow: "var(--shadow)",
-                  textDecoration: "none",
-                }}
-              >
-                <GithubIcon />
-                source
+    <div className="mx-auto max-w-[936px]">
+      <article className="px-5 pb-12 pt-8 sm:px-10">
+        <header>
+          <div className="flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-[var(--ink2)]">
+            <Link href="/#projects" className="inline-flex items-center gap-2 hover:underline underline-offset-4">
+              <BackIcon /> All projects
+            </Link>
+            <span className="inline-flex items-center gap-2"><CalendarIcon /> {project.date}</span>
+          </div>
+          <h1 className="mt-10 max-w-[780px] text-balance text-[clamp(2.1rem,6vw,3.75rem)] font-semibold leading-[1.06] tracking-[-0.055em]">
+            {project.title}
+          </h1>
+          <p className="mt-4 max-w-[620px] text-base leading-relaxed text-[var(--ink2)] sm:text-lg">
+            {project.tagline}
+          </p>
+          <div className="my-7 flex flex-wrap items-center gap-3 text-sm font-medium">
+            {project.live && (
+              <a href={project.live} target="_blank" rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-[var(--ink)] px-5 py-3 text-[var(--bg)] transition-opacity hover:opacity-80">
+                Visit site <ExternalIcon />
               </a>
             )}
-
-            {project.live && (
-              <a
-                href={project.live}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-[11.5px] px-3.5 py-1.5 rounded border transition-all duration-150"
-                style={{
-                  fontFamily: "'JetBrains Mono', monospace",
-                  color: "var(--ink)",
-                  borderColor: "var(--border)",
-                  background: "var(--card)",
-                  boxShadow: "var(--shadow)",
-                  textDecoration: "none",
-                }}
-              >
-                <ExternalIcon />
-                live demo
+            {project.github && (
+              <a href={project.github} target="_blank" rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--card)] px-5 py-3 hover:bg-[var(--bg2)]">
+                <GithubIcon /> View source
               </a>
+            )}
+            {project.result && (
+              <span className="inline-flex items-center gap-2 text-xs text-[var(--secondary)]">
+                <StarIcon /> {project.result}
+              </span>
             )}
           </div>
-        </div>
+        </header>
 
         {project.coverImage && (
-          <Image
-            src={project.coverImage}
-            alt={`Screenshot of ${project.title}`}
-            width={1440}
-            height={810}
-            sizes="(max-width: 700px) calc(100vw - 4rem), 636px"
-            className="mb-8 h-auto w-full rounded-xl border border-[var(--border)]"
-            priority
-          />
+          <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg2)] p-2 sm:p-5">
+            <Image
+              src={project.coverImage}
+              alt={`Screenshot of ${project.title}`}
+              width={1440}
+              height={810}
+              sizes="(max-width: 936px) 90vw, 816px"
+              className="h-auto w-full rounded-lg shadow-md"
+              priority
+            />
+          </div>
         )}
 
-        {/* Tech stack */}
-        <div className="mb-6">
-          <SectionLabel>tech stack</SectionLabel>
-          <div className="flex flex-wrap gap-1.5 mt-3">
-            {project.tags.map((tag) => (
-              <span
-                key={tag}
-                className="text-[12px] px-3 py-1 rounded border"
-                style={{
-                  fontFamily: "'JetBrains Mono', monospace",
-                  letterSpacing: "0.02em",
-                  background: "var(--tag-bg)",
-                  color: "var(--tag-text)",
-                  borderColor: "var(--border)",
-                }}
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {/* Metrics */}
         {project.metrics.length > 0 && (
-          <div className="mb-8">
-            <SectionLabel>metrics</SectionLabel>
-            <div
-              className="grid gap-4 mt-4"
-              style={{ gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))" }}
-            >
-              {project.metrics.map(([val, label]) => (
-                <div
-                  key={label}
-                  className="rounded-[8px] p-4 border"
-                  style={{
-                    background: "var(--card)",
-                    borderColor: "var(--border)",
-                    boxShadow: "var(--shadow)",
-                  }}
-                >
-                  <div
-                    className="font-bold leading-[1.1] mb-1"
-                    style={{
-                      fontSize: "1.5rem",
-                      letterSpacing: "-0.03em",
-                      color: "var(--accent)",
-                    }}
-                  >
-                    {val}
-                  </div>
-                  <div
-                    className="text-[10.5px] tracking-[0.04em] uppercase"
-                    style={{
-                      fontFamily: "'JetBrains Mono', monospace",
-                      color: "var(--ink3)",
-                    }}
-                  >
-                    {label}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+          <dl className="mt-9 grid grid-cols-2 gap-x-5 gap-y-6 md:grid-cols-4">
+            {project.metrics.map(([value, label]) => (
+              <div key={label} className="flex flex-col gap-1">
+                <dt className="text-[13px] text-[var(--ink2)]">{label}</dt>
+                <dd className="order-first text-2xl font-semibold tracking-tight lg:text-3xl">{value}</dd>
+              </div>
+            ))}
+          </dl>
         )}
 
-        {/* Divider */}
-        <div className="mb-8" style={{ borderTop: "1px solid var(--border2)" }} />
-
-        {/* Overview */}
-        <div className="mb-6">
-          <SectionLabel>overview</SectionLabel>
-          <p
-            className="text-[14.5px] leading-[1.82] mt-3"
-            style={{ color: "var(--ink2)" }}
-          >
-            {project.overview}
-          </p>
+        <div className="mt-10 grid gap-9 border-t border-[var(--border)] py-10 md:grid-cols-[180px_1fr] md:gap-14">
+          <aside>
+            <h2 className="mb-4 font-mono text-xs uppercase tracking-widest text-[var(--ink2)]">Tech stack</h2>
+            <ul className="flex flex-wrap gap-2">
+              {project.tags.map(tag => (
+                <li key={tag} className="rounded-md bg-[var(--tag-bg)] px-2.5 py-1 font-mono text-xs text-[var(--tag-text)]">{tag}</li>
+              ))}
+            </ul>
+          </aside>
+          <div className="space-y-10 leading-[1.8] text-[var(--ink2)] [&_h2]:mb-3 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:tracking-tight [&_h2]:text-[var(--ink)]">
+            <section>
+              <h2>Overview</h2>
+              <p>{project.overview}</p>
+            </section>
+            <section>
+              <h2>Technical highlights</h2>
+              <ul className="divide-y divide-[var(--border)]">
+                {project.highlights.map(([name, detail]) => (
+                  <li key={name} className="py-3 first:pt-0 last:pb-0">
+                    <strong className="font-medium text-[var(--ink)]">{name}</strong> — {detail}
+                  </li>
+                ))}
+              </ul>
+            </section>
+            <section>
+              <h2>Architecture</h2>
+              {project.architecture.split("\n\n").map(text => (
+                <p key={text} className="mt-4">{text}</p>
+              ))}
+            </section>
+            <section className="border-l-2 border-[var(--secondary)] pl-5">
+              <h2>What I learned</h2>
+              <p>{project.learned}</p>
+            </section>
+          </div>
         </div>
-
-        {/* Highlights */}
-        <h2
-          className="font-semibold mb-3 mt-8"
-          style={{ fontSize: "1rem", letterSpacing: "-0.01em", color: "var(--ink)" }}
-        >
-          Technical Highlights
-        </h2>
-        <ul className="mb-6" style={{ paddingLeft: "1.15rem" }}>
-          {project.highlights.map(([bold, rest]) => (
-            <li
-              key={bold}
-              className="text-[14.5px] leading-[1.78] mb-1.5"
-              style={{ color: "var(--ink2)" }}
-            >
-              <strong style={{ color: "var(--ink)", fontWeight: 500 }}>{bold}</strong>{" "}
-              — {rest}
-            </li>
-          ))}
-        </ul>
-
-        {/* Architecture */}
-        <h2
-          className="font-semibold mb-3 mt-8"
-          style={{ fontSize: "1rem", letterSpacing: "-0.01em", color: "var(--ink)" }}
-        >
-          Architecture
-        </h2>
-        {architectureParagraphs.map((para, i) => (
-          <p
-            key={i}
-            className="text-[14.5px] leading-[1.82] mb-4"
-            style={{ color: "var(--ink2)" }}
-          >
-            {para}
-          </p>
-        ))}
-
-        {/* Learned */}
-        <h2
-          className="font-semibold mb-3 mt-8"
-          style={{ fontSize: "1rem", letterSpacing: "-0.01em", color: "var(--ink)" }}
-        >
-          What I Learned
-        </h2>
-        <p
-          className="text-[14.5px] leading-[1.82]"
-          style={{ color: "var(--ink2)" }}
-        >
-          {project.learned}
-        </p>
-      </div>
-
+        <Link href={`/projects/${next.slug}`} className="group flex items-center justify-between gap-5 border-t border-[var(--border)] pt-8">
+          <div>
+            <span className="font-mono text-xs uppercase tracking-widest text-[var(--ink2)]">Next project</span>
+            <div className="mt-1 text-2xl font-semibold tracking-tight">{next.title}</div>
+          </div>
+          <span aria-hidden="true" className="text-3xl motion-safe:transition-transform group-hover:translate-x-1">→</span>
+        </Link>
+      </article>
       <Footer />
     </div>
   );
